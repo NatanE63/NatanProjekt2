@@ -1,0 +1,2 @@
+{"ts":"2026-05-21T12:54:06.647Z","path":"uok-kernel","flags":{"enabled":true,"legacyFallback":false,"gates":true,"modelPolicy":true,"executionGraph":true,"gitops":true,"gitopsTurnAction":"commit","gitopsTurnPush":false,"auditUnified":true,"planV2":true},"phase":"enter"}
+{"ts":"2026-05-21T12:55:04.975Z","path":"uok-kernel","flags":{"enabled":true,"legacyFallback":false,"gates":true,"modelPolicy":true,"executionGraph":true,"gitops":true,"gitopsTurnAction":"commit","gitopsTurnPush":false,"auditUnified":true,"planV2":true},"phase":"exit","status":"ok"}

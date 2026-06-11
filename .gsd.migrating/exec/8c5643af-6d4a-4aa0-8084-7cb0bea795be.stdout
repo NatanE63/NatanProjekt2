@@ -1,0 +1,64 @@
+.bg-shell/
+  manifest.json
+.gsd/
+  audit/
+  auto.lock
+  exec/
+  gsd.db
+  gsd.db-shm
+  gsd.db-wal
+  journal/
+  KNOWLEDGE.md
+  milestones/
+  notifications.jsonl
+  PREFERENCES.md
+  PROJECT.md
+  REQUIREMENTS.md
+  runtime/
+  state-manifest.json
+  STATE.md
+.gsd-id
+.gsd.migrating/
+  audit/
+  auto.lock
+  CODEBASE.md
+  DECISIONS.md
+  event-log.jsonl
+  gsd.db
+  gsd.db-shm
+  gsd.db-wal
+  KNOWLEDGE.md
+  milestones/
+  notifications.jsonl
+  PREFERENCES.md
+  PROJECT.md
+  REQUIREMENTS.md
+  runtime/
+  state-manifest.json
+  STATE.md
+.idea/
+  compiler.xml
+  copilot.data.migration.ask2agent.xml
+  encodings.xml
+  httpRequests/
+  jarRepositories.xml
+  misc.xml
+  workspace.xml
+.tools/
+  apache-maven-3.9.9/
+  maven.zip
+CLAUDE.md
+gsd-terminal.txt
+package-lock.json
+package.json
+pom.xml
+src/
+  main/
+  test/
+target/
+  classes/
+  generated-sources/
+  maven-status/
+  test-classes/
+test-api.http
+TODO.md

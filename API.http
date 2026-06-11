@@ -1,0 +1,78 @@
+### 1. Lista wszystkich książek -> 200
+GET http://localhost:8080/api/books
+
+### 2. Szczegóły książki -> 200
+GET http://localhost:8080/api/books/1
+
+### 3. Dostępne książki -> 200
+GET http://localhost:8080/api/books/available
+
+### 4. Szukaj po autorze -> 200
+GET http://localhost:8080/api/books/search?author=Stanisław Lem
+
+### 5. Dodaj książkę -> 201
+POST http://localhost:8080/api/books
+Content-Type: application/json
+
+{
+  "title": "Fiasco",
+  "author": "Stanisław Lem",
+  "isbn": "9780156311014"
+}
+
+### 6. Edytuj książkę -> 200
+PUT http://localhost:8080/api/books/1
+Content-Type: application/json
+
+{
+  "title": "Solaris (wydanie specjalne)",
+  "author": "Stanisław Lem",
+  "isbn": "9780156837507"
+}
+
+### 7. Nieistniejąca książka -> 404
+GET http://localhost:8080/api/books/999
+
+### 8. Usuń książkę -> 204
+DELETE http://localhost:8080/api/books/6
+
+### 9. Wypożycz książkę -> 201
+POST http://localhost:8080/api/loans
+Content-Type: application/json
+
+{
+  "bookId": 1,
+  "borrowedBy": "Jan Kowalski",
+  "daysToReturn": 14
+}
+
+### 10. Ponowne wypożyczenie tej samej książki -> 409
+POST http://localhost:8080/api/loans
+Content-Type: application/json
+
+{
+  "bookId": 1,
+  "borrowedBy": "Anna Nowak",
+  "daysToReturn": 7
+}
+
+### 11. Lista wszystkich wypożyczeń -> 200
+GET http://localhost:8080/api/loans
+
+### 12. Szczegóły wypożyczenia -> 200
+GET http://localhost:8080/api/loans/1
+
+### 13. Aktywne wypożyczenia (nie zwrócone) -> 200
+GET http://localhost:8080/api/loans/active
+
+### 14. Przeterminowane wypożyczenia -> 200
+GET http://localhost:8080/api/loans/overdue
+
+### 15. Zwrot książki -> 200
+PUT http://localhost:8080/api/loans/1/return
+
+### 16. Koszyk sesji -> 200
+GET http://localhost:8080/api/loans/cart
+
+### 17. Test scopów (SESSION + PROTOTYPE)
+GET http://localhost:8080/debug/scope

@@ -1,0 +1,18 @@
+{
+  "id": "6c7189d9-6c0b-413d-b45a-3a88f20eb641",
+  "runtime": "node",
+  "purpose": "list java package files",
+  "script_chars": 346,
+  "started_at": "2026-05-21T12:54:39.376Z",
+  "finished_at": "2026-05-21T12:54:39.439Z",
+  "exit_code": 0,
+  "signal": null,
+  "timed_out": false,
+  "duration_ms": 63,
+  "stdout_bytes": 1297,
+  "stderr_bytes": 0,
+  "stdout_truncated": false,
+  "stderr_truncated": false,
+  "stdout_path": "C:\\Users\\NatanKoralewski\\Downloads\\projekt2\\.gsd\\exec\\6c7189d9-6c0b-413d-b45a-3a88f20eb641.stdout",
+  "stderr_path": "C:\\Users\\NatanKoralewski\\Downloads\\projekt2\\.gsd\\exec\\6c7189d9-6c0b-413d-b45a-3a88f20eb641.stderr"
+}

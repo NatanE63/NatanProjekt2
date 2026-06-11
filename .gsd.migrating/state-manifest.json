@@ -1,0 +1,178 @@
+{
+  "version": 1,
+  "exported_at": "2026-05-21T12:53:50.748Z",
+  "milestones": [
+    {
+      "id": "M001",
+      "title": "Assignment-complete library backend",
+      "status": "active",
+      "depends_on": [],
+      "created_at": "2026-05-21T12:51:55.423Z",
+      "completed_at": null,
+      "vision": "Deliver a backend-only Spring Boot e-book library API that matches the `TODO.md` assignment contract closely, reusing the current scaffold where useful but reshaping it whenever the scaffold conflicts with the required package structure, endpoint contract, or grading rubric.",
+      "success_criteria": [
+        "The backend exposes the full assignment REST contract for books and loans under `/api/*`.",
+        "The primary borrow/return workflow behaves correctly against persisted data with the required status codes.",
+        "Overdue reporting and borrow-count side effects work through JPA plus Spring events.",
+        "The project includes the required tests, HTTP verification artifact, seed data, and README for submission."
+      ],
+      "key_risks": [
+        {
+          "risk": "Current code shape differs from the TODO contract.",
+          "whyItMatters": "Routes, packages, and supporting classes will likely need broad reshaping, and getting the contract wrong would cost points across multiple rubric categories."
+        },
+        {
+          "risk": "Existing verification artifact is off-spec.",
+          "whyItMatters": "If `test-api.http` is not rewritten to match the final API, verification could appear to fail or hide real contract gaps."
+        },
+        {
+          "risk": "Some current scaffold pieces may belong to earlier exercises rather than the final assignment.",
+          "whyItMatters": "Preserving the wrong helpers or debug flows could keep the code working locally while still violating the rubric."
+        }
+      ],
+      "proof_strategy": [],
+      "verification_contract": "Command verification will use Maven build/test plus static checks that required packages, classes, and artifacts exist.",
+      "verification_integration": "Integration verification will exercise live REST flows against the running Spring Boot app with H2 seed data.",
+      "verification_operational": "Operational verification is limited to clean local startup with seeded data and functioning endpoint wiring; no production lifecycle work is in scope.",
+      "verification_uat": "Human review is limited to checking that the final API, documentation, and code structure match the assignment rubric closely.",
+      "definition_of_done": [
+        "All required endpoints exist under the TODO contract and return the expected HTTP status codes.",
+        "Books and loans are persisted with the required JPA relationship and custom overdue query.",
+        "Controllers remain thin and depend on service interfaces, not implementations.",
+        "Borrowing publishes the required Spring event and updates `borrowCount` in a listener.",
+        "Required custom bean scopes and comments are present and meaningful.",
+        "Global exception handling returns the required JSON error shape.",
+        "Seed data, unit tests, `API.http`, and `README.md` are all present and match the implemented API.",
+        "A clean local run can demonstrate the full backend-only assignment flow end to end."
+      ],
+      "requirement_coverage": "R001-R012 are covered in this milestone. R013 is intentionally deferred. R014-R015 remain explicitly out of scope. Early slices retire contract and flow risk first; final verification closes the requirement mapping with tests, HTTP calls, and documentation.",
+      "boundary_map_markdown": "### S01 → S02\n\nProduces:\n- Stable `/api/books` REST contract with create/read/update/delete/search/available endpoints\n- `Book` entity shape, repository, service interface, and service implementation aligned to the assignment\n- Seeded H2 startup data and package structure that downstream loan flows can depend on\n\nConsumes:\n- nothing (first slice)\n\n### S02 → S03\n\nProduces:\n- Stable borrow/return service contract for creating and closing loans\n- Exception mapping for `404` and `409` responses with required JSON shape\n- Loan persistence rules that guarantee only one active loan per unavailable book\n\nConsumes:\n- `Book` persistence and availability state from S01\n\n### S01 → S04\n\nProduces:\n- Final package layout and configuration location where custom beans and scope definitions belong\n- Domain naming and runtime wiring conventions that config beans can plug into cleanly\n\nConsumes:\n- nothing (first slice)\n\n### S02,S03,S04 → S05\n\nProduces:\n- Verified backend behavior with testable contracts and live endpoints ready for documentation and HTTP verification artifacts\n\nConsumes:\n- Book API from S01\n- Borrow/return and exception behavior from S02\n- Overdue/event behavior from S03\n- Bean scope and config behavior from S04",
+      "sequence": 0
+    }
+  ],
+  "slices": [
+    {
+      "milestone_id": "M001",
+      "id": "S01",
+      "title": "Reshape domain and book API to the TODO contract",
+      "status": "pending",
+      "risk": "high",
+      "depends": [],
+      "demo": "`/api/books` endpoints work against H2 seed data with the required entity structure and package layout in place.",
+      "created_at": "2026-05-21T12:53:50.653Z",
+      "completed_at": null,
+      "full_summary_md": "",
+      "full_uat_md": "",
+      "goal": "Reshape the existing scaffold into the assignment-defined library structure and deliver the full book-management API contract with correct persistence and seed data.",
+      "success_criteria": "- `/api/books`, `/api/books/{id}`, `/api/books/available`, and `/api/books/search` exist and return the expected codes.\n- Book create, update, and delete behavior follow the TODO contract.\n- `Book` persistence is aligned to the final package structure and five seed books exist at startup.",
+      "proof_level": "Behavioral proof through live `/api/books` calls plus static proof of package/layer structure.",
+      "integration_closure": "Book persistence, REST routing, and startup seed data work together through the live API.",
+      "observability_impact": "Creates the stable API and data surfaces that later verification artifacts and failure responses depend on.",
+      "sequence": 1,
+      "replan_triggered_at": null,
+      "is_sketch": 0,
+      "sketch_scope": ""
+    },
+    {
+      "milestone_id": "M001",
+      "id": "S02",
+      "title": "Implement borrow-return workflow and error contract",
+      "status": "pending",
+      "risk": "high",
+      "depends": [
+        "S01"
+      ],
+      "demo": "A user can borrow an available book, gets `409` for a second borrow, and can return the loan through the required `/api/loans` paths.",
+      "created_at": "2026-05-21T12:53:50.654Z",
+      "completed_at": null,
+      "full_summary_md": "",
+      "full_uat_md": "",
+      "goal": "Implement the primary user loop for borrowing and returning books with correct availability rules and centralized error handling.",
+      "success_criteria": "- POST `/api/loans` creates a loan and marks the book unavailable.\n- Borrowing the same unavailable book returns `409` with the required error JSON.\n- PUT `/api/loans/{id}/return` closes the loan and restores book availability.\n- Controllers stay free of business logic and `try/catch`.",
+      "proof_level": "Behavioral proof through live borrow/return requests plus command proof from service tests.",
+      "integration_closure": "Loan creation/return, book availability changes, and global exception mapping work end-to-end against persisted data.",
+      "observability_impact": "Adds the primary failure surface for not-found and not-available flows through consistent JSON errors.",
+      "sequence": 2,
+      "replan_triggered_at": null,
+      "is_sketch": 0,
+      "sketch_scope": ""
+    },
+    {
+      "milestone_id": "M001",
+      "id": "S03",
+      "title": "Add overdue reporting and borrow event handling",
+      "status": "pending",
+      "risk": "medium",
+      "depends": [
+        "S02"
+      ],
+      "demo": "Overdue loans are queryable, and borrowing a book triggers an event that increments `borrowCount` and logs the action.",
+      "created_at": "2026-05-21T12:53:50.654Z",
+      "completed_at": null,
+      "full_summary_md": "",
+      "full_uat_md": "",
+      "goal": "Add the required overdue query behavior and event-driven borrow side effects without pushing business logic back into controllers.",
+      "success_criteria": "- GET `/api/loans/overdue` returns active loans whose due date has passed.\n- Borrowing a book publishes the required event.\n- The event listener increments `borrowCount` and logs the borrow action.",
+      "proof_level": "Behavioral proof through overdue endpoint results and command/static proof that event-driven borrowCount updates occur.",
+      "integration_closure": "Loan due dates, repository query behavior, Spring event publication, and listener side effects all operate on the same persisted workflow.",
+      "observability_impact": "Adds log evidence for borrow events and a visible overdue-reporting surface.",
+      "sequence": 3,
+      "replan_triggered_at": null,
+      "is_sketch": 0,
+      "sketch_scope": ""
+    },
+    {
+      "milestone_id": "M001",
+      "id": "S04",
+      "title": "Add custom beans, prototype scope, and assignment-specific config",
+      "status": "pending",
+      "risk": "medium",
+      "depends": [
+        "S01"
+      ],
+      "demo": "The required `ISBNValidator` and prototype `LoanConfig` exist with comments explaining scope choices and fit into the final package structure.",
+      "created_at": "2026-05-21T12:53:50.654Z",
+      "completed_at": null,
+      "full_summary_md": "",
+      "full_uat_md": "",
+      "goal": "Add the assignment-specific configuration layer, custom beans, and scope behavior in a way that is clear, minimal, and rubric-compliant.",
+      "success_criteria": "- `ISBNValidator` bean exists with custom validation logic.\n- Prototype `LoanConfig` exists with `maxDays=14` and `penaltyPerDay=0.5`.\n- Code comments explain why the custom scope choices were used.",
+      "proof_level": "Static proof of configuration classes and prototype/singleton wiring, plus command proof that the app still starts cleanly.",
+      "integration_closure": "Custom bean wiring fits the final package structure and can be used by the application without introducing conflicting runtime behavior.",
+      "observability_impact": "Makes bean-scope decisions explicit in code comments and configuration rather than hidden in ad-hoc object creation.",
+      "sequence": 4,
+      "replan_triggered_at": null,
+      "is_sketch": 0,
+      "sketch_scope": ""
+    },
+    {
+      "milestone_id": "M001",
+      "id": "S05",
+      "title": "Finish verification and submission artifacts",
+      "status": "pending",
+      "risk": "low",
+      "depends": [
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "demo": "The project has passing unit tests, a spec-aligned `API.http`, and a submission-ready `README.md`.",
+      "created_at": "2026-05-21T12:53:50.654Z",
+      "completed_at": null,
+      "full_summary_md": "",
+      "full_uat_md": "",
+      "goal": "Close the assignment with verification and documentation artifacts that reflect the final implemented API instead of the old scaffold.",
+      "success_criteria": "- At least five `LoanServiceImpl` unit tests cover the required named scenarios.\n- `API.http` contains at least ten calls covering the required endpoints and responses.\n- `README.md` includes project description, ASCII entity diagram, startup steps, and scope explanation.\n- Final verification artifacts align with the actual implemented API.",
+      "proof_level": "Command and behavioral proof through test runs, build success, and HTTP artifact execution.",
+      "integration_closure": "Tests, live HTTP calls, and documentation all point at the same final contract and prove the assembled backend is submission-ready.",
+      "observability_impact": "Turns the implementation into repeatable verification artifacts future agents and graders can rerun.",
+      "sequence": 5,
+      "replan_triggered_at": null,
+      "is_sketch": 0,
+      "sketch_scope": ""
+    }
+  ],
+  "tasks": [],
+  "decisions": [],
+  "verification_evidence": []
+}

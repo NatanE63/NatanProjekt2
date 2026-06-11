@@ -7,55 +7,61 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-/*
- * [ZADANIE 6 – 4 pkt]
- *
- * Serwis zarządzający książkami.
- * (a) Brakuje adnotacji rejestrującej tę klasę jako serwis Spring.
- * (b) Uzupełnij metodę getById – rzuć BookNotFoundException jeśli
- *     repozytorium nie zwróciło wartości. Użyj Optional.
- * (c) Uzupełnij metodę updateAvailability – pobierz książkę (użyj getById),
- *     zmień jej pole available i zapisz w repozytorium.
- * (d) Uzupełnij metodę findByAuthor – deleguj do repozytorium.
- */
+// Singleton scope (default) — one shared instance manages all book operations
 @Service
-public class BookService {
+public class BookServiceImpl implements IBookService {
 
   private final BookRepository bookRepository;
 
-  public BookService(BookRepository bookRepository) {
+  public BookServiceImpl(BookRepository bookRepository) {
     this.bookRepository = bookRepository;
   }
 
+  @Override
   public List<Book> getAll() {
     return bookRepository.findAll();
   }
 
+  @Override
   public Book getById(Long id) {
     return bookRepository.findById(id)
         .orElseThrow(() -> new BookNotFoundException(id));
   }
 
+  @Override
   public Book save(Book book) {
     return bookRepository.save(book);
   }
 
+  @Override
+  public Book update(Long id, Book data) {
+    Book book = getById(id);
+    book.setTitle(data.getTitle());
+    book.setAuthor(data.getAuthor());
+    book.setIsbn(data.getIsbn());
+    return bookRepository.save(book);
+  }
+
+  @Override
   public Book updateAvailability(Long id, boolean available) {
     Book book = getById(id);
     book.setAvailable(available);
     return bookRepository.save(book);
   }
 
+  @Override
   public List<Book> findByAuthor(String author) {
     return bookRepository.findByAuthor(author);
   }
 
+  @Override
   public List<Book> findAvailable() {
     return bookRepository.findByAvailable(true);
   }
 
+  @Override
   public void delete(Long id) {
-    getById(id); // rzuci wyjątek jeśli nie istnieje
+    getById(id);
     bookRepository.deleteById(id);
   }
 }

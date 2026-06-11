@@ -1,18 +1,8 @@
 package edu.technischools.java.springboot.exam.model;
 
 import jakarta.persistence.*;
-
 import java.time.LocalDate;
 
-/*
- * [ZADANIE 2 – 3 pkt]
- *
- * Klasa reprezentuje wypożyczenie książki przez czytelnika.
- * Uzupełnij:
- *   (a) adnotacje JPA potrzebne do zmapowania encji (analogicznie do Book)
- *   (b) adnotację relacji – każde wypożyczenie dotyczy dokładnie jednej
- *       książki (relacja wiele-do-jednego); użyj @JoinColumn(name = "book_id")
- */
 @Entity
 @Table(name = "loans")
 public class Loan {
@@ -22,12 +12,14 @@ public class Loan {
   private Long id;
 
   @Column(nullable = false)
-  private String borrowerName;
+  private String borrowedBy;
 
   @Column(nullable = false)
-  private LocalDate loanDate;
+  private LocalDate borrowedAt;
 
-  private LocalDate returnDate;       // null = jeszcze nie zwrócona
+  private LocalDate dueDate;
+
+  private LocalDate returnedAt;
 
   @ManyToOne
   @JoinColumn(name = "book_id")
@@ -36,49 +28,24 @@ public class Loan {
   public Loan() {
   }
 
-  public Loan(String borrowerName, Book book) {
-    this.borrowerName = borrowerName;
+  public Loan(String borrowedBy, Book book, int daysToReturn) {
+    this.borrowedBy = borrowedBy;
     this.book = book;
-    this.loanDate = LocalDate.now();
+    this.borrowedAt = LocalDate.now();
+    this.dueDate = LocalDate.now().plusDays(daysToReturn);
   }
 
-  public Long getId() {
-    return id;
-  }
+  public Long getId() { return id; }
+  public String getBorrowedBy() { return borrowedBy; }
+  public LocalDate getBorrowedAt() { return borrowedAt; }
+  public LocalDate getDueDate() { return dueDate; }
+  public LocalDate getReturnedAt() { return returnedAt; }
+  public Book getBook() { return book; }
 
-  public String getBorrowerName() {
-    return borrowerName;
-  }
-
-  public LocalDate getLoanDate() {
-    return loanDate;
-  }
-
-  public LocalDate getReturnDate() {
-    return returnDate;
-  }
-
-  public Book getBook() {
-    return book;
-  }
-
-  public void setId(Long id) {
-    this.id = id;
-  }
-
-  public void setBorrowerName(String n) {
-    this.borrowerName = n;
-  }
-
-  public void setLoanDate(LocalDate d) {
-    this.loanDate = d;
-  }
-
-  public void setReturnDate(LocalDate d) {
-    this.returnDate = d;
-  }
-
-  public void setBook(Book book) {
-    this.book = book;
-  }
+  public void setId(Long id) { this.id = id; }
+  public void setBorrowedBy(String borrowedBy) { this.borrowedBy = borrowedBy; }
+  public void setBorrowedAt(LocalDate borrowedAt) { this.borrowedAt = borrowedAt; }
+  public void setDueDate(LocalDate dueDate) { this.dueDate = dueDate; }
+  public void setReturnedAt(LocalDate returnedAt) { this.returnedAt = returnedAt; }
+  public void setBook(Book book) { this.book = book; }
 }

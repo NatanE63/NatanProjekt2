@@ -1,0 +1,9 @@
+{"ts":"2026-05-21T12:54:06.282Z","flowId":"auto-orchestrator-1779368046277","seq":1,"eventType":"iteration-start","data":{"source":"auto-orchestrator","name":"start"}}
+{"ts":"2026-05-21T12:54:06.639Z","flowId":"auto-orchestrator-1779368046277","seq":2,"eventType":"guard-block","data":{"source":"auto-orchestrator","name":"advance-blocked","reason":"Unhandled phase \"planning\" — run /gsd doctor to diagnose."}}
+{"ts":"2026-05-21T12:54:06.673Z","flowId":"8a01d2f5-11c3-4a29-a4c9-920d8d637b40","seq":1,"eventType":"iteration-start","data":{"iteration":1}}
+{"ts":"2026-05-21T12:54:07.099Z","flowId":"8a01d2f5-11c3-4a29-a4c9-920d8d637b40","seq":2,"eventType":"dispatch-match","rule":"planning (no research, not S01) → research-slice","data":{"unitType":"research-slice","unitId":"M001/S01"}}
+{"ts":"2026-05-21T12:54:07.184Z","flowId":"8a01d2f5-11c3-4a29-a4c9-920d8d637b40","seq":3,"eventType":"unit-start","data":{"unitType":"research-slice","unitId":"M001/S01"}}
+{"ts":"2026-05-21T12:55:04.742Z","flowId":"8a01d2f5-11c3-4a29-a4c9-920d8d637b40","seq":4,"eventType":"unit-end","data":{"unitType":"research-slice","unitId":"M001/S01","status":"completed","artifactVerified":true},"causedBy":{"flowId":"8a01d2f5-11c3-4a29-a4c9-920d8d637b40","seq":3}}
+{"ts":"2026-05-21T12:55:04.757Z","flowId":"8a01d2f5-11c3-4a29-a4c9-920d8d637b40","seq":5,"eventType":"post-unit-finalize-start","data":{"iteration":1,"unitType":"research-slice","unitId":"M001/S01"}}
+{"ts":"2026-05-21T12:55:04.956Z","flowId":"8a01d2f5-11c3-4a29-a4c9-920d8d637b40","seq":6,"eventType":"post-unit-finalize-end","data":{"iteration":1,"unitType":"research-slice","unitId":"M001/S01","status":"completed","action":"break","reason":"step-wizard"}}
+{"ts":"2026-05-21T12:55:04.961Z","flowId":"8a01d2f5-11c3-4a29-a4c9-920d8d637b40","seq":7,"eventType":"iteration-end","data":{"iteration":1}}

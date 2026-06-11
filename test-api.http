@@ -1,5 +1,5 @@
 ### Dodaj książkę -> 201
-POST http://localhost:8080/books
+POST http://localhost:8080/api/books
 Content-Type: application/json
 
 {
@@ -9,37 +9,51 @@ Content-Type: application/json
 }
 
 ### Lista -> 200
-GET http://localhost:8080/books
+GET http://localhost:8080/api/books
 
 ### Dostępne -> 200
-GET http://localhost:8080/books/available
+GET http://localhost:8080/api/books/available
 
 ### Nieistniejąca -> 404 (obsłuży GlobalExceptionHandler)
-GET http://localhost:8080/books/999
+GET http://localhost:8080/api/books/999
 
 ### Wypożycz -> 201
-POST http://localhost:8080/loans/borrow?bookId=1&borrowerName=Jan%20Kowalski
+POST http://localhost:8080/api/loans
+Content-Type: application/json
+
+{
+  "bookId": 2,
+  "borrowedBy": "Jan Kowalski",
+  "daysToReturn": 14
+}
 
 ### Ponowne wypożyczenie tej samej -> 409 (BookNotAvailableException)
-POST http://localhost:8080/loans/borrow?bookId=1&borrowerName=Anna%20Nowak
+POST http://localhost:8080/api/loans
+Content-Type: application/json
+
+{
+  "bookId": 2,
+  "borrowedBy": "Anna Nowak",
+  "daysToReturn": 14
+}
 
 ### Koszyk bieżącej sesji -> lista tytułów
-GET http://localhost:8080/loans/cart
+GET http://localhost:8080/api/loans/cart
 
 ### Aktywne wypożyczenia -> 200
-GET http://localhost:8080/loans/active
+GET http://localhost:8080/api/loans/active
 
 ### Zwrot -> 200
-POST http://localhost:8080/loans/return?bookId=1
+PUT http://localhost:8080/api/loans/1/return
 
 ### Wszystkie wypożyczenia -> 200
-GET http://localhost:8080/loans
+GET http://localhost:8080/api/loans
 
 ### Scope SESSION + PROTOTYPE test
-GET http://localhost:8080/debug/scope
+GET http://localhost:8080/api/debug/scope
 
 ###
-GET http://localhost:8080/debug/scope
+GET http://localhost:8080/api/debug/scope
 
 ### Usuń -> 204
-DELETE http://localhost:8080/books/1
+DELETE http://localhost:8080/api/books/2

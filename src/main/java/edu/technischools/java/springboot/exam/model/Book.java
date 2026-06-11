@@ -1,14 +1,8 @@
 package edu.technischools.java.springboot.exam.model;
 
 import jakarta.persistence.*;
+import java.util.List;
 
-/*
- * [ZADANIE 1 – 3 pkt]
- *
- * Klasa reprezentuje książkę w bibliotece.
- * Brakuje adnotacji niezbędnych do zmapowania jej jako encji JPA.
- * Uzupełnij je.
- */
 @Entity
 @Table(name = "books")
 public class Book {
@@ -23,59 +17,41 @@ public class Book {
   @Column(nullable = false)
   private String author;
 
-  @Column(nullable = false)
-  private Integer year;
+  @Column(unique = true)
+  private String isbn;
 
   @Column(nullable = false)
   private Boolean available = true;
 
+  private int borrowCount = 0;
+
+  @OneToMany(mappedBy = "book", cascade = CascadeType.ALL, orphanRemoval = true)
+  private List<Loan> loans;
+
   public Book() {
   }
 
-  public Book(String title, String author, Integer year) {
+  public Book(String title, String author, String isbn) {
     this.title = title;
     this.author = author;
-    this.year = year;
+    this.isbn = isbn;
     this.available = true;
+    this.borrowCount = 0;
   }
 
-  public Long getId() {
-    return id;
-  }
+  public Long getId() { return id; }
+  public String getTitle() { return title; }
+  public String getAuthor() { return author; }
+  public String getIsbn() { return isbn; }
+  public Boolean getAvailable() { return available; }
+  public int getBorrowCount() { return borrowCount; }
+  public List<Loan> getLoans() { return loans; }
 
-  public String getTitle() {
-    return title;
-  }
-
-  public String getAuthor() {
-    return author;
-  }
-
-  public Integer getYear() {
-    return year;
-  }
-
-  public Boolean getAvailable() {
-    return available;
-  }
-
-  public void setId(Long id) {
-    this.id = id;
-  }
-
-  public void setTitle(String title) {
-    this.title = title;
-  }
-
-  public void setAuthor(String author) {
-    this.author = author;
-  }
-
-  public void setYear(Integer year) {
-    this.year = year;
-  }
-
-  public void setAvailable(Boolean a) {
-    this.available = a;
-  }
+  public void setId(Long id) { this.id = id; }
+  public void setTitle(String title) { this.title = title; }
+  public void setAuthor(String author) { this.author = author; }
+  public void setIsbn(String isbn) { this.isbn = isbn; }
+  public void setAvailable(Boolean available) { this.available = available; }
+  public void setBorrowCount(int borrowCount) { this.borrowCount = borrowCount; }
+  public void setLoans(List<Loan> loans) { this.loans = loans; }
 }

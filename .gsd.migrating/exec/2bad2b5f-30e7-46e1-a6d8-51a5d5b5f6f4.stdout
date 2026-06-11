@@ -1,0 +1,17 @@
+src\main\java\edu\technischools\java\springboot\exam\LibraryApplication.java
+src\main\java\edu\technischools\java\springboot\exam\controller\BookController.java
+src\main\java\edu\technischools\java\springboot\exam\controller\LoanController.java
+src\main\java\edu\technischools\java\springboot\exam\controller\ScopeDebugController.java
+src\main\java\edu\technischools\java\springboot\exam\dto\ErrorResponse.java
+src\main\java\edu\technischools\java\springboot\exam\exception\BookNotAvailableException.java
+src\main\java\edu\technischools\java\springboot\exam\exception\BookNotFoundException.java
+src\main\java\edu\technischools\java\springboot\exam\exception\GlobalExceptionHandler.java
+src\main\java\edu\technischools\java\springboot\exam\model\Book.java
+src\main\java\edu\technischools\java\springboot\exam\model\Loan.java
+src\main\java\edu\technischools\java\springboot\exam\repository\BookRepository.java
+src\main\java\edu\technischools\java\springboot\exam\repository\LoanRepository.java
+src\main\java\edu\technischools\java\springboot\exam\scope\AuditLogger.java
+src\main\java\edu\technischools\java\springboot\exam\scope\LoanCart.java
+src\main\java\edu\technischools\java\springboot\exam\service\BookService.java
+src\main\java\edu\technischools\java\springboot\exam\service\LoanService.java
+src\main\resources\application.yml
